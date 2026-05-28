@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seminário: Didática da Geometria e TQMQ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+            scroll-behavior: smooth;
+        }
+        .nav-button.active {
+            background-color: #ecfdf5;
+            color: #065f46;
+            font-weight: 700;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .slide-content {
+            transition: all 0.3s ease-in-out;
+        }
+        .card-animate {
+            animation: fadeIn 0.5s ease-out forwards;
+            opacity: 0;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .quiz-option {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .quiz-option.selected {
+            transform: scale(1.03);
+            box-shadow: 0 0 0 4px #fbbf24; /* amber-400 */
+        }
+        .correct-answer {
+             box-shadow: 0 0 0 4px #10b981 !important; /* emerald-500 */
+             background-color: #ecfdf5;
+        }
+        .incorrect-answer {
+            box-shadow: 0 0 0 4px #ef4444 !important; /* red-500 */
+            background-color: #fef2f2;
+        }
+        .axis-label {
+            font-size: 8px;
+            font-family: sans-serif;
+            fill: #374151;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <nav class="bg-gradient-to-r from-green-600 to-emerald-600 p-4 shadow-2xl sticky top-0 z-50">
+        <div class="container mx-auto flex flex-wrap justify-center items-center gap-2">
+            <button onclick="showSlide('slide-1', this)" class="nav-button text-white font-semibold py-2 px-4 rounded-full hover:bg-green-700 transition-all duration-200 text-sm">
+                A Teoria (TQMQ)
+            </button>
+            <button onclick="showSlide('slide-2', this)" class="nav-button text-white font-semibold py-2 px-4 rounded-full hover:bg-green-700 transition-all duration-200 text-sm">
+                O Jogo de Quadros
+            </button>
+            <button onclick="showSlide('slide-3', this)" class="nav-button text-white font-semibold py-2 px-4 rounded-full hover:bg-green-700 transition-all duration-200 text-sm">
+                Geometria e Volumes
+            </button>
+            <button onclick="showSlide('slide-4', this)" class="nav-button text-white font-semibold py-2 px-4 rounded-full hover:bg-green-700 transition-all duration-200 text-sm">
+                BNCC
+            </button>
+            <button onclick="showSlide('slide-5', this)" class="nav-button text-white font-semibold py-2 px-4 rounded-full hover:bg-green-700 transition-all duration-200 text-sm">
+                Quadro Manipulativo
+            </button>
+            <button onclick="showSlide('slide-6', this)" class="nav-button text-white font-semibold py-2 px-4 rounded-full hover:bg-green-700 transition-all duration-200 text-sm">
+                Quadro Tecnológico
+            </button>
+            <button onclick="showSlide('slide-7', this)" class="nav-button text-white font-semibold py-2 px-4 rounded-full hover:bg-green-700 transition-all duration-200 text-sm">
+                Quadro Algébrico
+            </button>
+            <button onclick="showSlide('slide-8', this)" class="nav-button text-white font-semibold py-2 px-4 rounded-full hover:bg-green-700 transition-all duration-200 text-sm">
+                Conclusão
+            </button>
+        </div>
+    </nav>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <header class="mb-8 p-6 bg-white rounded-2xl shadow-lg border border-green-100 card-animate flex flex-row justify-between items-start gap-4">
+            <div class="text-left flex-1">
+                <h1 class="text-3xl md:text-4xl font-extrabold text-green-800 mb-3">
+                    O Volume dos Sólidos Geométricos sob a Ótica da Mudança de Quadros (TQMQ)
+                </h1>
+                <p class="text-lg md:text-xl font-semibold text-emerald-700">
+                    Discente: MATHEUS ANDRADE DOS PASSOS
+                </p>
+            </div>
+            <div class="bg-green-600 text-white text-3xl font-bold p-4 rounded-lg flex items-center justify-center shadow-md flex-shrink-0">
+                IFS
+            </div>
+        </header>
+
+        <!-- Slide 1: TQMQ -->
+        <div id="slide-1" class="slide-content space-y-6">
+            <div class="card-animate bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-green-100">
+                <h1 class="text-3xl md:text-4xl font-extrabold text-green-800 mb-4">A Teoria de Quadros e Mudança de Quadros (TQMQ)</h1>
+                <p class="text-lg text-gray-700 leading-relaxed mb-4">
+                    Desenvolvida por Régine Douady, a TQMQ parte da premissa de que a matemática possui dois papéis fundamentais: o de <strong>ferramenta</strong> (utilizada para resolver problemas práticos) e o de <strong>objeto</strong> (estruturado e formalizado culturalmente).
+                </p>
+                <div class="bg-green-50 border-l-4 border-green-500 p-4 rounded-lg mt-4">
+                    <h3 class="font-bold text-green-800 text-xl mb-2">O que é um "Quadro"?</h3>
+                    <p class="text-gray-700 text-lg">Um quadro é constituído de objetos de um campo da matemática, de relações entre esses objetos, de suas formulações eventualmente diferentes e das imagens mentais associadas a esses objetos e a essas relações. Exemplos incluem o quadro geométrico, algébrico, numérico e tecnológico.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: O Jogo de Quadros -->
+        <div id="slide-2" class="slide-content hidden space-y-6">
+            <div class="card-animate bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-emerald-100">
+                <h1 class="text-3xl md:text-4xl font-extrabold text-emerald-800 mb-4">A Mudança e o Jogo de Quadros</h1>
+                <p class="text-lg text-gray-700 leading-relaxed mb-4">
+                    Segundo Douady, uma mudança de quadro é uma passagem de um quadro para outro a fim de obter formulações diferentes de um problema. Essa passagem pode facilitar a resolução ou justificar a validade de um procedimento.
+                </p>
+                <div class="flex flex-col md:flex-row gap-6 mt-6">
+                    <div class="flex-1 bg-yellow-50 p-6 rounded-xl border border-yellow-200 shadow-sm">
+                        <h3 class="text-xl font-bold text-yellow-800 mb-2">O Problema do Isolamento</h3>
+                        <p class="text-gray-700">As dificuldades de aprendizagem ocorrem frequentemente porque o aluno fica "preso" em um único quadro, sem conseguir transpor o conhecimento.</p>
+                    </div>
+                    <div class="flex-1 bg-emerald-50 p-6 rounded-xl border border-emerald-200 shadow-sm">
+                        <h3 class="text-xl font-bold text-emerald-800 mb-2">O Desequilíbrio Cognitivo</h3>
+                        <p class="text-gray-700">Um "jogo de quadros" consiste em trabalhar a mesma questão em diferentes domínios. Mudar de quadro provoca desequilíbrios positivos que destravam a compreensão.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Geometria e Volumes -->
+        <div id="slide-3" class="slide-content hidden space-y-6">
+            <div class="card-animate text-center bg-white p-8 md:p-12 rounded-2xl shadow-2xl border border-green-100">
+                <h1 class="text-4xl md:text-5xl font-extrabold text-green-800 mb-6">A Geometria e o Ensino de Volumes</h1>
+                
+                <div class="grid md:grid-cols-2 gap-8 text-left">
+                    <div>
+                        <h2 class="text-2xl font-bold text-red-600 mb-3">O Problema Atual</h2>
+                        <p class="text-lg text-gray-700 mb-4">O ensino tradicional de Geometria Espacial no Ensino Médio costuma pular direto para o Quadro Algébrico, apresentando imediatamente fórmulas como V = Ab &times; h. Isso gera apenas uma memorização vazia de significado.</p>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-green-600 mb-3">A Solução via TQMQ</h2>
+                        <p class="text-lg text-gray-700 mb-4">A aprendizagem de fato exige que o aluno veja a geometria primeiro como uma ferramenta espacial (tato, visualização), para só depois formalizá-la como um objeto algébrico (a equação).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: BNCC -->
+        <div id="slide-4" class="slide-content hidden space-y-6">
+            <div class="card-animate bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-green-100">
+                <h1 class="text-3xl md:text-4xl font-extrabold text-green-800 mb-6">Conexão com a BNCC (Ensino Médio)</h1>
+                <p class="text-lg text-gray-700 mb-6">A abordagem por mudança de quadros atende diretamente às competências exigidas pela Base Nacional Comum Curricular:</p>
+                
+                <div class="space-y-4">
+                    <div class="bg-blue-50 border-l-4 border-blue-500 p-5 rounded-r-lg shadow-sm">
+                        <h3 class="font-bold text-blue-800 text-xl">EM13MAT309</h3>
+                        <p class="text-gray-700 mt-2 text-lg">Resolver e elaborar problemas que envolvam o cálculo de áreas e volumes de prismas, pirâmides, cilindros, cones e esferas, aplicando esses conceitos em situações cotidianas.</p>
+                    </div>
+                    <div class="bg-indigo-50 border-l-4 border-indigo-500 p-5 rounded-r-lg shadow-sm">
+                        <h3 class="font-bold text-indigo-800 text-xl">EM13MAT105</h3>
+                        <p class="text-gray-700 mt-2 text-lg">Utilizar as noções de transformações isométricas e homotéticas, e de geometria dinâmica (softwares) para a compreensão de conceitos e resolução de problemas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Quadro Manipulativo -->
+        <div id="slide-5" class="slide-content hidden space-y-6">
+            <div class="card-animate bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-orange-100">
+                <div class="flex items-center mb-4">
+                    <span class="text-4xl mr-4">🤲</span>
+                    <h1 class="text-3xl md:text-4xl font-extrabold text-orange-600">1º Passo: Quadro Manipulativo</h1>
+                </div>
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">A Ferramenta Inicial: Cilindro vs. Cone</h2>
+                
+                <div class="bg-orange-50 p-6 rounded-xl border border-orange-200">
+                    <ul class="list-disc list-inside space-y-3 text-lg text-gray-700">
+                        <li><strong>Material:</strong> Sólidos de acrílico ocos (um cilindro e um cone com a mesma área da base e mesma altura) e um recipiente com areia ou água.</li>
+                        <li><strong>O Desafio:</strong> "Quantas vezes o volume do cone cabe dentro do volume do cilindro?"</li>
+                        <li><strong>A Ação:</strong> O aluno enche o cone com areia e despeja no cilindro, descobrindo empiricamente que são necessários exatamente 3 cones para encher o cilindro.</li>
+                        <li><strong>Objetivo Cognitivo:</strong> A proporção de 1 para 3 é internalizada de forma concreta, tátil e intuitiva, sem o uso de variáveis ou números abstratos.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Quadro Tecnológico -->
+        <div id="slide-6" class="slide-content hidden space-y-6">
+            <div class="card-animate bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-blue-100">
+                <div class="flex items-center mb-4">
+                    <span class="text-4xl mr-4">💻</span>
+                    <h1 class="text-3xl md:text-4xl font-extrabold text-blue-600">2º Passo: Quadro Tecnológico</h1>
+                </div>
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">A Ponte Dinâmica via GeoGebra 3D</h2>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-blue-50 p-6 rounded-xl border border-blue-200">
+                        <h3 class="font-bold text-blue-800 text-xl mb-3">A Atividade</h3>
+                        <ol class="list-decimal list-inside space-y-2 text-lg text-gray-700">
+                            <li>Projeção de um cilindro e cone sobrepostos no GeoGebra 3D.</li>
+                            <li>Uso de "Controles Deslizantes" dinâmicos para o Raio (r) e Altura (h).</li>
+                            <li>Ativação da ferramenta de "Volume" para leitura simultânea.</li>
+                        </ol>
+                    </div>
+                    <div class="bg-cyan-50 p-6 rounded-xl border border-cyan-200">
+                        <h3 class="font-bold text-cyan-800 text-xl mb-3">O Efeito e Objetivo</h3>
+                        <p class="text-gray-700 text-lg mb-2">Ao alterar os controles deslizantes, o aluno constata visualmente que o volume do cone no software se mantém como a terça parte do volume do cilindro.</p>
+                        <p class="text-gray-700 text-lg">O software atua como ponte: ele tira o aluno do caso particular do acrílico e prova que a regra vale para infinitos tamanhos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Quadro Algébrico -->
+        <div id="slide-7" class="slide-content hidden space-y-6">
+            <div class="card-animate bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-purple-100">
+                <div class="flex items-center mb-4">
+                    <span class="text-4xl mr-4">📝</span>
+                    <h1 class="text-3xl md:text-4xl font-extrabold text-purple-600">3º Passo: Quadro Algébrico</h1>
+                </div>
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">A Institucionalização do Objeto</h2>
+                <p class="text-lg text-gray-700 mb-6">Com o conceito fixado visual e tatilmente, a tradução para a linguagem formal matemática passa a fazer sentido total para o aluno.</p>
+
+                <div class="flex flex-col md:flex-row gap-6 text-center">
+                    <div class="flex-1 bg-gray-50 p-8 rounded-xl border border-gray-200 shadow-inner">
+                        <h3 class="text-xl font-bold text-gray-600 mb-4">Volume do Cilindro</h3>
+                        <p class="text-3xl font-mono text-purple-700 font-bold">V<sub>cilindro</sub> = &pi; &middot; r&sup2; &middot; h</p>
+                    </div>
+                    <div class="flex-1 bg-purple-50 p-8 rounded-xl border border-purple-200 shadow-inner">
+                        <h3 class="text-xl font-bold text-purple-800 mb-4">Volume do Cone</h3>
+                        <p class="text-3xl font-mono text-purple-700 font-bold">V<sub>cone</sub> = (&pi; &middot; r&sup2; &middot; h) / 3</p>
+                    </div>
+                </div>
+                
+                <div class="mt-6 bg-purple-100 p-4 rounded-lg text-center">
+                    <p class="text-purple-900 font-semibold text-lg">Fechamento do Ciclo: Aplicação em um problema do cotidiano (ex: volume de concreto para sapatas cônicas).</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Conclusão -->
+        <div id="slide-8" class="slide-content hidden space-y-6">
+            <div class="card-animate bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-green-100 text-center">
+                <h1 class="text-3xl md:text-4xl font-extrabold text-green-800 mb-6">Considerações Finais</h1>
+                
+                <p class="text-xl text-gray-700 leading-relaxed mb-6">
+                    A aplicação das Mudanças de Quadros (Manipulativo &rarr; Tecnológico &rarr; Algébrico) evita o ensino "seco" e mecânico das fórmulas.
+                </p>
+                
+                <div class="bg-gradient-to-r from-emerald-100 to-green-100 p-8 rounded-xl shadow-inner inline-block">
+                    <p class="text-2xl font-bold text-green-900 italic">
+                        "Se o aluno esquecer a fórmula algébrica, a memória concreta do quadro manipulativo ou a visualização do quadro tecnológico servirão como âncoras para que ele reconstrua a lógica matemática sozinho."
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="container mx-auto p-4 md:p-8">
+        <div class="bg-white p-6 rounded-2xl shadow-lg border border-green-100 text-center text-gray-600 font-semibold">
+            Matheus Andrade dos Passos | Instituto Federal de Sergipe (IFS) | Aracaju - SE
+        </div>
+    </footer>
+
+    <script>
+        // Sistema de Slide-deck original
+        function showSlide(slideId, clickedButton) {
+            const slides = document.querySelectorAll('.slide-content');
+            slides.forEach(slide => {
+                slide.classList.add('hidden');
+            });
+
+            const activeSlide = document.getElementById(slideId);
+            if (activeSlide) {
+                activeSlide.classList.remove('hidden');
+                
+                const cards = activeSlide.querySelectorAll('.card-animate');
+                cards.forEach((card, index) => {
+                    card.style.animation = 'none';
+                    card.offsetHeight; 
+                    card.style.animation = '';
+                    if (card.closest('header')) {
+                         card.style.animationDelay = '0s';
+                    } else {
+                         card.style.animationDelay = `${index * 0.1}s`;
+                    }
+                });
+            }
+
+            const buttons = document.querySelectorAll('.nav-button');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            if (clickedButton) {
+                clickedButton.classList.add('active');
+            }
+
+            const header = document.querySelector('header.card-animate');
+            if(header) {
+                header.style.animation = 'none';
+                header.offsetHeight; 
+                header.style.animation = '';
+                header.style.animationDelay = '0s';
+            }
+        }
+
+        window.onload = () => {
+            const firstButton = document.querySelector('.nav-button');
+            showSlide('slide-1', firstButton);
+        };
+    </script>
+</body>
+</html>
